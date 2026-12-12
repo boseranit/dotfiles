@@ -13,9 +13,8 @@
 | psmux (Windows) | WinGet | `winget install --id marlocarlo.psmux --exact` |
 | Tmux Plugin Manager | GitHub | `git clone https://github.com/tmux-plugins/tpm ~/.local/share/tmux/plugins/tpm` |
 
-After installing TPM, reload tmux and press `prefix + I`. Move plugins from an
-older `~/.config/tmux/plugins/` to `~/.local/share/tmux/plugins/` unless the
-destination already exists.
+After installing TPM, reload tmux and press `prefix + I` to install plugins
+in `~/.local/share/tmux/plugins/`.
 
 The [Pixi manifest](../home/.pixi/manifests/pixi-global.toml) owns Neovim and
 the portable CLI tools on both platforms. Keep Neovim on 0.12 from the
@@ -24,8 +23,7 @@ onwards, [Node](https://github.com/nodejs/Release#release-schedule) on 26,
 Tree-sitter CLI on 0.27 and [Ruff](https://docs.astral.sh/ruff/versioning/)
 on 0.17. Review series changes separately from routine updates.
 
-RTK v1 renamed `proxy` to `bypass`, removed `--ultra-compact`, and relicensed
-the default binary; the `rtk-oss` edition remains Apache-licensed.
+RTK v1 provides `rtk bypass`. The `rtk-oss` edition is Apache-licensed.
 
 ## Oh My Pi scout-exec agent
 

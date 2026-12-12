@@ -44,12 +44,6 @@ pixi global sync
 nvim --headless '+Lazy! restore' +qa
 ```
 
-Migrating from the upstream archive? First run `~/.pixi/bin/nvim --version`
-and the [editor checks](home/.config/nvim/README.md) with that binary.
-Inspect `readlink ~/.local/bin/nvim`. Only if it points to the old archive,
-unlink it with `unlink ~/.local/bin/nvim`, then `hash -r; type -a nvim`.
-Keep the old release directory off PATH for rollback.
-
 A profile's `gitconfig` may hold non-secret Git identity. Private settings go in
 `~/.config/dotfiles/local/gitconfig` (legacy `~/.gitconfig.local` still works):
 
@@ -67,9 +61,8 @@ See [machines/wsl-debian](machines/wsl-debian/README.md) and the
 Install Git ([packages/windows.md](packages/windows.md)) and Pixi
 ([packages/standalone.md](packages/standalone.md)); `pixi global sync` below
 installs Neovim. Tree-sitter parser builds need LLVM Clang and Strawberry Perl
-in their default locations; Mason needs 7-Zip. Clone on the same drive as
-`$HOME`, then in PowerShell. On an existing laptop use the
-[migration steps](packages/windows.md#migrating-the-laptop) instead:
+in their default locations; Mason needs 7-Zip. In PowerShell, clone on the
+same drive as `$HOME`:
 
 ```powershell
 git clone https://github.com/boseranit/dotfiles.git "$HOME\dotfiles"

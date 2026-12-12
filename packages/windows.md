@@ -40,8 +40,10 @@ for these IDs, not `--all`: [WinGet also sees apps installed by other means](htt
 'CrystalDewWorld.CrystalDiskInfo', 'Graphviz.Graphviz', 'Logitech.OptionsPlus',
 'Seafile.Seafile', 'WireGuard.WireGuard', 'PawelSalawa.SQLiteStudio',
 'Upscayl.Upscayl', 'SuperUltra.superwhisper', 'ACLAP.DownloadHelperCoApp',
-'GitHub.Copilot', 'OliverBetz.ExifTool' |
+'OliverBetz.ExifTool' |
   ForEach-Object { winget install --id $_ --exact }
+# PowerShell 7 is already installed above. Avoid adding a second copy.
+winget install --id GitHub.Copilot --exact --skip-dependencies
 wsl --install -d Debian
 ```
 
@@ -60,64 +62,6 @@ Then set up WSL with [machines/wsl-debian](../machines/wsl-debian/README.md).
   (through Steam).
 - Trading platforms, from each broker.
 
-## Migrating the laptop
-
-Close Neovim. In PowerShell 7, from the updated checkout, preview the links,
-then relink the manifest before syncing. Check the existing environments first:
-[Pixi](https://pixi.prefix.dev/latest/reference/cli/pixi/global/update/) can
-remove environments not in the manifest.
-
-```powershell
-pixi global list
-.\bootstrap.ps1 -DryRun
-.\bootstrap.ps1
-pixi global sync
-& "$HOME\.pixi\bin\nvim.exe" --version
-& "$HOME\.pixi\bin\basedpyright.exe" --version
-& "$HOME\.pixi\bin\ruff.exe" --version
-```
-
-Stop if these fail. Stage the OpenCode binary **outside PATH** first
-([same version](https://github.com/anomalyco/opencode/releases/tag/v1.17.18)
-to avoid changing majors). Check for scripts that call `ralphy`; switch them
-to `npm exec --package=ralphy-cli@4.7.2 -- ralphy` before removing it.
-Use the old Node's npm as your normal user, before uninstalling Node:
-
-```powershell
-$npm = 'C:\Program Files\nodejs\npm.cmd'
-& $npm ls -g --depth=0
-& $npm uninstall -g @openai/codex @github/copilot tree-sitter-cli ralphy-cli
-& $npm ls -g --depth=0
-winget uninstall --id jqlang.jq --exact
-```
-
-Only proceed when no needed globals remain. In elevated PowerShell, remove
-OpenCode **before** its ripgrep dependency. Check `C:\tools\neovim` contains
-only the old package; its uninstaller removes that tree.
-
-```powershell
-choco uninstall opencode && choco uninstall ripgrep
-choco uninstall exiftool ccls neovim
-choco uninstall nodejs && choco uninstall nodejs.install
-```
-
-Follow the PATH instructions below. Reopen Terminal as the normal user, put
-the staged OpenCode binary in `~\.local\bin`, then run:
-
-```powershell
-irm https://chatgpt.com/codex/install.ps1 | iex
-winget install --id GitHub.Copilot --exact
-winget install --id OliverBetz.ExifTool --exact
-```
-
-Restart Terminal and psmux. `where.exe nvim rg fd jq node npm npx tree-sitter ruff basedpyright basedpyright-langserver latex2text`
-should list only Pixi launchers. Use `Get-Command perl,clangd,codex,copilot,opencode,exiftool -All`
-to check the other owners. Run `nvim --headless "+Lazy! restore" +qa`.
-In Neovim remove the old copies with `:MasonUninstall ruff basedpyright clangd`,
-then follow the [editor migration and checks](../home/.config/nvim/README.md).
-Test Git's editor with `git config --global --edit`: it should wait until
-Neovim exits. Quit without saving.
-
 ## Configuration
 
 In **Environment Variables**, keep `C:\Program Files\Git\cmd`, LLVM's `bin`,
@@ -127,11 +71,16 @@ machine PATH. Keep Git's `bin` and `usr\bin` private to Git Bash. Put
 `%USERPROFILE%\Documents\My-Scripts` on the **user** PATH only. `runcpp` uses
 Strawberry's `g++` for C++17.
 
-Remove these entries from **both** PATH scopes, not just the front of PATH:
+In a new PowerShell session, check that the portable tools resolve only to
+Pixi and that the other commands each have one provider:
 
-- `C:\tools\Anaconda3`, its `Library\bin` and `Scripts` directories.
-- `C:\Program Files\nodejs`, `%APPDATA%\npm`, `C:\tools\neovim\nvim-win64\bin`
-  and the old `jqlang.jq` WinGet package directory, if left behind.
+```powershell
+where.exe nvim rg fd jq node npm npx tree-sitter ruff basedpyright basedpyright-langserver latex2text
+Get-Command pwsh,perl,clangd,codex,copilot,opencode,exiftool -All
+```
+
+Run the [editor checks](../home/.config/nvim/README.md). `git config --global --edit`
+should wait for Neovim to exit. Quit without saving.
 
 Run the following tweaks from an elevated PowerShell.
 
@@ -165,9 +114,3 @@ uses SSH for Git operations.
 
 The [AutoHotkey scripts](../windows/autohotkey/README.md) remap the laptop
 keyboard; they do not start automatically.
-
-## Dropped from the 2023 list
-
-IObit Uninstaller, Google Drive, Sublime Text 3 and its plugins, Microsoft
-Office (ONLYOFFICE instead), Mathematica, TikzEdt, FL Studio and its plugins,
-the separate `pip` install, and CMake/Make (use them per project through Pixi).

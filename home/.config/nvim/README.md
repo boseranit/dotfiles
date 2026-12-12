@@ -28,13 +28,6 @@ of Neovim 0.12.7 doesn't bundle the seven core parsers. The first configured
 launch builds them alongside Python and LaTeX. Test **without** `--clean`;
 it skips the plugin and its parsers.
 
-When upgrading from the `neovim-treesitter` fork, reinstall existing parsers
-once to replace its incompatible query layout and revision metadata:
-
-```vim
-:lua local ts = require("nvim-treesitter"); local languages = ts.get_installed(); ts.uninstall(languages):wait(300000); ts.install(languages):wait(300000)
-```
-
 Smart-splits v3 uses the separate `smart-splits-nvim/backend-tmux` plugin for
 tmux/psmux integration. Its `mux.backend` is configured explicitly; outside
 tmux, navigation and resizing still work between Neovim windows. The tmux
