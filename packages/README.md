@@ -6,6 +6,8 @@ large machine-specific script.
 - `system/<distribution>.txt` contains the shared OS-level foundation.
 - `../machines/<machine>/packages/` contains sparse package additions.
 - `standalone.md` records tools installed directly from an upstream publisher.
+- [`windows.md`](windows.md) records the Windows laptop's Chocolatey and
+  WinGet applications, manual installs, and system tweaks.
 - Portable command-line tools belong in the tracked Pixi global manifest at
   `home/.pixi/manifests/pixi-global.toml`.
 

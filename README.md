@@ -13,7 +13,9 @@ repository records desired state; it is not a bespoke installer.
 | Upstream standalone installers | `packages/standalone.md` |
 | Sparse per-machine differences | `machines/<machine>/` |
 | `vostro` host base: filesystem mounts, collector identity, and research Borg storage | [`machines/home-server/`](machines/home-server/README.md) |
+| Windows applications and system tweaks | [`packages/windows.md`](packages/windows.md) |
 | Windows Terminal configuration | `windows/terminal/settings.json` |
+| Windows keyboard remapping (AutoHotkey) | [`windows/autohotkey/`](windows/autohotkey/README.md) |
 | Personal hardware configuration and runbooks | `hardware/` |
 | Home-server deployments: service dependencies, Compose, WireGuard, ingress, app data paths, and app backup schedules | [homelab](https://github.com/boseranit/homelab) |
 | Secrets, data, caches, and installed binaries | Outside Git |
@@ -116,8 +118,11 @@ is Neovim or fzf; Alt-h/j/k/l only for Neovim. List those processes with
 ├── machines/
 │   ├── home-server/
 │   └── wsl-debian/
-├── windows/terminal/settings.json
+├── windows/
+│   ├── autohotkey/
+│   └── terminal/settings.json
 └── packages/
     ├── system/debian.txt
-    └── standalone.md
+    ├── standalone.md
+    └── windows.md
 ```
