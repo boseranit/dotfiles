@@ -25,6 +25,30 @@ on 0.17. Review series changes separately from routine updates.
 
 RTK v1 provides `rtk bypass`. The `rtk-oss` edition is Apache-licensed.
 
+## Oh My Pi web search
+
+Neither bootstrap manages OMP's settings in `~/.omp/agent/config.yml`. To send
+web search straight to a search engine instead of a chat model, merge:
+
+```yaml
+modelRoles:
+  web: web/exa
+retry:
+  fallbackChains:
+    web: []
+```
+
+Keep the other roles and retry settings. `web/exa` is OMP's built-in Exa
+provider and needs no API key. The empty fallback list stops failed searches
+from falling back to model-backed search; removing the `web` role alone does
+not. The in-session `web_search` tool uses the same settings. Check with:
+
+```sh
+omp search "site:typescriptlang.org TypeScript handbook" --limit 3 --compact
+```
+
+The result header should read `Web Search: Exa`.
+
 ## Oh My Pi scout-exec agent
 
 `home/.omp/agent/agents/scout-exec.md` is bundled Scout (same structured output

@@ -78,6 +78,10 @@ maps Neovim to `%LOCALAPPDATA%\nvim` and Windows Terminal settings to its
 `LocalState`, and points psmux at `~/.config/tmux/tmux.conf` through
 `PSMUX_CONFIG_FILE`. Open a new terminal afterwards.
 
+Windows Terminal leaves `Ctrl+V` unbound so terminal applications receive it;
+use `Ctrl+Shift+V` for Terminal's own paste. Accept a multiline-paste warning
+only for trusted text: each pasted line break can run a shell command.
+
 ## Updating
 
 On both platforms, `pixi self-update` updates Pixi and `pixi global update`
