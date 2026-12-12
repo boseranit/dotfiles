@@ -33,11 +33,17 @@ return {
       })
       vim.lsp.enable({ "basedpyright", "ruff" })
 
+      local mason_servers = { "lua_ls" }
+      if vim.fn.has("win32") == 1 then
+        -- LLVM already supplies clangd alongside the parser compiler.
+        vim.lsp.enable("clangd")
+      else
+        table.insert(mason_servers, "clangd")
+      end
+
       return {
-        automatic_enable = { "clangd", "lua_ls" },
-        -- Python tools are owned by the Pixi global manifest. Mason only owns
-        -- servers that are not already supplied by the portable CLI layer.
-        ensure_installed = { "clangd", "lua_ls" },
+        automatic_enable = mason_servers,
+        ensure_installed = mason_servers,
       }
     end,
     config = function(_, opts)

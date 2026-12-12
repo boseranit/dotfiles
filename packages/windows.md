@@ -1,8 +1,7 @@
 # Windows laptop
 
-`Ranit-A15`, an Asus TUF Gaming A15 running Windows 11 Home. This lists what is
-installed and the Windows tweaks worth reapplying, so the laptop can be
-rebuilt. The dotfiles themselves are set up by the
+`Ranit-A15`, an Asus TUF Gaming A15 running Windows 11 Home. Use this list to
+rebuild the laptop. The dotfiles themselves are set up by the
 [Windows setup](../README.md#windows-setup) steps. Pixi, Codex, Oh My Pi, RTK,
 and psmux are in [standalone.md](standalone.md). Neovim, `rg`, `fd`, `jq`,
 Node.js, and Tree-sitter CLI come from Pixi global (`pixi global sync`); do not
@@ -16,7 +15,7 @@ Chocolatey owns most applications. From an elevated PowerShell:
 
 ```powershell
 choco install git gh github-desktop llvm strawberryperl 7zip fzf rsync unzip `
-  putty anaconda3 miktex sumatrapdf imagemagick ffmpeg exiftool scrcpy opencode `
+  putty miktex sumatrapdf imagemagick ffmpeg scrcpy `
   autohotkey vial-kb powertoys everything treesizefree notepadplusplus `
   googlechrome firefox opera discord zoom obs-studio vlc irfanview `
   irfanviewplugins onlyoffice steam
@@ -25,19 +24,23 @@ choco install git gh github-desktop llvm strawberryperl 7zip fzf rsync unzip `
 - LLVM Clang, Strawberry Perl, and 7-Zip are needed by Neovim (see the
   [editor README](../home/.config/nvim/README.md)). Strawberry Perl also
   provides `g++` and runs `latexmk` for MiKTeX.
-- Anaconda installs to `C:\tools\Anaconda3` and includes `pip`.
-- Check for updates with `choco outdated`; upgrade with `choco upgrade all -y`.
+- If an existing project needs Anaconda, keep `anaconda3` installed but use
+  [Anaconda Prompt](https://www.anaconda.com/docs/getting-started/reference/faq)
+  only. Its Scripts directory shadows Pixi's Ruff; Library\bin also shadows
+  Strawberry's OpenSSL, `pg_config`, `xmlcatalog` and `xmllint`.
+- Review `choco outdated`, then `choco upgrade` the selected package names.
 
 ## WinGet
 
-For applications Chocolatey does not provide:
+Keep these apps separate from Chocolatey. Use `winget upgrade --id <ID> --exact`
+for these IDs, not `--all`: [WinGet also sees apps installed by other means](https://learn.microsoft.com/en-us/windows/package-manager/winget/list).
 
 ```powershell
 'Microsoft.PowerShell', 'Microsoft.VisualStudioCode', 'OpenAI.ChatGPT',
 'CrystalDewWorld.CrystalDiskInfo', 'Graphviz.Graphviz', 'Logitech.OptionsPlus',
 'Seafile.Seafile', 'WireGuard.WireGuard', 'PawelSalawa.SQLiteStudio',
 'Upscayl.Upscayl', 'SuperUltra.superwhisper', 'ACLAP.DownloadHelperCoApp',
-'GitHub.Copilot' |
+'GitHub.Copilot', 'OliverBetz.ExifTool' |
   ForEach-Object { winget install --id $_ --exact }
 wsl --install -d Debian
 ```
@@ -46,28 +49,91 @@ Then set up WSL with [machines/wsl-debian](../machines/wsl-debian/README.md).
 
 ## Manual installs
 
+- [OpenCode CLI](https://opencode.ai/docs/): use the Windows x64 release
+  binary in `~\.local\bin`. Its [Chocolatey package](https://community.chocolatey.org/packages/opencode/1.17.18)
+  pulls in a second ripgrep. The [ExifTool installer](https://oliverbetz.de/pages/Artikel/ExifTool-for-Windows)
+  above keeps its private Perl off PATH, unlike the Chocolatey shim.
+
 - QMK MSYS, for building Iris firmware: see the
   [Iris guide](../hardware/keyboards/iris-rev7/README.md).
 - Foxit PhantomPDF, BitTorrent, Keymapp, Lichess Local Engine, and Start11
   (through Steam).
 - Trading platforms, from each broker.
 
-## Configuration
+## Migrating the laptop
 
-Run these from an elevated PowerShell.
-
-Add Anaconda and the personal `My-Scripts` folder (holds `runcpp`, which
-compiles and runs a C++17 file with `g++`) to the system `PATH`:
+Close Neovim. In PowerShell 7, from the updated checkout, preview the links,
+then relink the manifest before syncing. Check the existing environments first:
+[Pixi](https://pixi.prefix.dev/latest/reference/cli/pixi/global/update/) can
+remove environments not in the manifest.
 
 ```powershell
-$add = 'C:\tools\Anaconda3', 'C:\tools\Anaconda3\Library\bin',
-  'C:\tools\Anaconda3\Scripts', 'C:\Program Files\Graphviz\bin',
-  "$HOME\Documents\My-Scripts"
-$path = [Environment]::GetEnvironmentVariable('Path', 'Machine') -split ';'
-[Environment]::SetEnvironmentVariable('Path',
-  (($path + $add) | Where-Object { $_ } | Select-Object -Unique) -join ';',
-  'Machine')
+pixi global list
+.\bootstrap.ps1 -DryRun
+.\bootstrap.ps1
+pixi global sync
+& "$HOME\.pixi\bin\nvim.exe" --version
+& "$HOME\.pixi\bin\basedpyright.exe" --version
+& "$HOME\.pixi\bin\ruff.exe" --version
 ```
+
+Stop if these fail. Stage the OpenCode binary **outside PATH** first
+([same version](https://github.com/anomalyco/opencode/releases/tag/v1.17.18)
+to avoid changing majors). Check for scripts that call `ralphy`; switch them
+to `npm exec --package=ralphy-cli@4.7.2 -- ralphy` before removing it.
+Use the old Node's npm as your normal user, before uninstalling Node:
+
+```powershell
+$npm = 'C:\Program Files\nodejs\npm.cmd'
+& $npm ls -g --depth=0
+& $npm uninstall -g @openai/codex @github/copilot tree-sitter-cli ralphy-cli
+& $npm ls -g --depth=0
+winget uninstall --id jqlang.jq --exact
+```
+
+Only proceed when no needed globals remain. In elevated PowerShell, remove
+OpenCode **before** its ripgrep dependency. Check `C:\tools\neovim` contains
+only the old package; its uninstaller removes that tree.
+
+```powershell
+choco uninstall opencode && choco uninstall ripgrep
+choco uninstall exiftool ccls neovim
+choco uninstall nodejs && choco uninstall nodejs.install
+```
+
+Follow the PATH instructions below. Reopen Terminal as the normal user, put
+the staged OpenCode binary in `~\.local\bin`, then run:
+
+```powershell
+irm https://chatgpt.com/codex/install.ps1 | iex
+winget install --id GitHub.Copilot --exact
+winget install --id OliverBetz.ExifTool --exact
+```
+
+Restart Terminal and psmux. `where.exe nvim rg fd jq node npm npx tree-sitter ruff basedpyright basedpyright-langserver latex2text`
+should list only Pixi launchers. Use `Get-Command perl,clangd,codex,copilot,opencode,exiftool -All`
+to check the other owners. Run `nvim --headless "+Lazy! restore" +qa`.
+In Neovim remove the old copies with `:MasonUninstall ruff basedpyright clangd`,
+then follow the [editor migration and checks](../home/.config/nvim/README.md).
+Test Git's editor with `git config --global --edit`: it should wait until
+Neovim exits. Quit without saving.
+
+## Configuration
+
+In **Environment Variables**, keep `C:\Program Files\Git\cmd`, LLVM's `bin`,
+Strawberry's C and Perl paths and `C:\Program Files\Graphviz\bin` on the
+machine PATH. Keep Git's `bin` and `usr\bin` private to Git Bash. Put
+`%USERPROFILE%\.pixi\bin`, `%USERPROFILE%\.local\bin` and
+`%USERPROFILE%\Documents\My-Scripts` on the **user** PATH only. `runcpp` uses
+Strawberry's `g++` for C++17.
+
+Remove these entries from **both** PATH scopes, not just the front of PATH:
+
+- `C:\tools\Anaconda3`, its `Library\bin` and `Scripts` directories.
+- `C:\Program Files\nodejs`, `%APPDATA%\npm`, `C:\tools\neovim\nvim-win64\bin`
+  and the old `jqlang.jq` WinGet package directory, if left behind.
+
+Run the following tweaks from an elevated PowerShell.
 
 Disable the Microsoft Compatibility Telemetry task (named
 `Microsoft Compatibility Appraiser` on older builds):

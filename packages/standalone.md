@@ -3,6 +3,7 @@
 | Tool | Source | Install |
 | --- | --- | --- |
 | Pixi | Prefix.dev | `curl -fsSL https://pixi.sh/install.sh \| sh` |
+| Pixi (Windows) | [Prefix.dev](https://pixi.prefix.dev/latest/installation/) | `irm https://pixi.sh/install.ps1 \| iex` |
 | Codex | OpenAI | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` |
 | Codex (Windows) | OpenAI | `irm https://chatgpt.com/codex/install.ps1 \| iex` |
 | Oh My Pi | [omp.sh](https://omp.sh) | `curl -fsSL https://omp.sh/install \| sh` |
@@ -16,11 +17,12 @@ After installing TPM, reload tmux and press `prefix + I`. Move plugins from an
 older `~/.config/tmux/plugins/` to `~/.local/share/tmux/plugins/` unless the
 destination already exists.
 
-Neovim and the portable CLI tools are declared in
-`home/.pixi/manifests/pixi-global.toml` and installed by `pixi global sync` on
-Linux and Windows alike. Neovim tracks 0.12 patch releases; Node.js tracks the
-newest LTS major; Tree-sitter CLI tracks 0.27, whose parser ABI Neovim 0.12
-supports.
+The [Pixi manifest](../home/.pixi/manifests/pixi-global.toml) owns Neovim and
+the portable CLI tools on both platforms. Keep Neovim on 0.12 from the
+[0.12.7 security fixes](https://github.com/neovim/neovim/commit/96097f57c767ade032da024a1be55686e8c4badd)
+onwards, [Node](https://github.com/nodejs/Release#release-schedule) on 26,
+Tree-sitter CLI on 0.27 and [Ruff](https://docs.astral.sh/ruff/versioning/)
+on 0.17. Review series changes separately from routine updates.
 
 RTK v1 renamed `proxy` to `bypass`, removed `--ultra-compact`, and relicensed
 the default binary; the `rtk-oss` edition remains Apache-licensed.

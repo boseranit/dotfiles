@@ -7,20 +7,17 @@ exposed = { jq = "gojq", rg = "rg", fd = "fd", lazygit = "lazygit", latex2text =
 
 [envs.nvim]
 channels = ["conda-forge"]
-dependencies = { nvim = "0.12.*" }
+dependencies = { nvim = ">=0.12.7,<0.13" }
 exposed = { nvim = "nvim" }
 
 [envs.node]
 channels = ["conda-forge"]
-dependencies = { nodejs = "26.*" }
-exposed = { node = "node", npm = "npm", npx = "npx" }
+# BasedPyright's nodejs-wheel launcher looks for lib/node.exe on Windows
+# with Python 3.15. Keep Python private and share the same Node as npm.
+dependencies = { nodejs = "26.*", basedpyright = "1.*", python = "3.14.*" }
+exposed = { node = "node", npm = "npm", npx = "npx", basedpyright = "basedpyright", basedpyright-langserver = "basedpyright-langserver" }
 
 [envs.ruff]
 channels = ["conda-forge"]
-dependencies = { ruff = "*" }
+dependencies = { ruff = "0.17.*" }
 exposed = { ruff = "ruff" }
-
-[envs.basedpyright]
-channels = ["conda-forge"]
-dependencies = { basedpyright = "*" }
-exposed = { basedpyright = "basedpyright", basedpyright-langserver = "basedpyright-langserver" }

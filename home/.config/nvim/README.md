@@ -16,13 +16,17 @@ lazy.nvim on first launch.
 
 Neovim itself, the portable CLI tools, Node.js, BasedPyright, and Ruff come
 from the Pixi global manifest on Linux and Windows. On Debian, the compiler and
-Git come from `packages/system/debian.txt`. Mason manages Clangd and Lua
-Language Server, appending its binaries to PATH so Pixi remains authoritative
-for Python tooling.
+Git come from `packages/system/debian.txt`. Mason appends its binaries to PATH
+and manages Lua Language Server everywhere and clangd on Linux. Windows uses
+LLVM's clangd. Don't install Python tools with Mason.
 
 The canonical `nvim-treesitter` main branch includes its parser registry; no
 separate registry plugin is needed. Run `:TSUpdate` after plugin upgrades to
 keep installed parsers compatible with the queries.
+The [Windows build](https://github.com/conda-forge/nvim-feedstock/blob/main/recipe/build.bat)
+of Neovim 0.12.7 doesn't bundle the seven core parsers. The first configured
+launch builds them alongside Python and LaTeX. Test **without** `--clean`;
+it skips the plugin and its parsers.
 
 When upgrading from the `neovim-treesitter` fork, reinstall existing parsers
 once to replace its incompatible query layout and revision metadata:
@@ -49,11 +53,14 @@ locations. The configuration uses Clang with Strawberry's MinGW libraries when
 Run these checks after deployment:
 
 ```sh
-nvim --headless '+Lazy! sync' +qa
+nvim --headless '+Lazy! restore' +qa
+nvim --headless '+lua for _,lang in ipairs({"c","latex","lua","markdown","markdown_inline","python","query","vim","vimdoc"}) do assert(vim.treesitter.get_string_parser("",lang):parse()[1],lang) end' +qa
 nvim --headless '+checkhealth' '+w! /tmp/nvim-health.txt' +qa
 ```
 
-The second command is for Linux. On Windows, run `:checkhealth` interactively.
+The last command is for Linux. On Windows, run `:checkhealth` interactively.
+Also check `:echo $VIMRUNTIME`, `:echo exepath('clangd')` and `:checkhealth
+vim.lsp` in a project. Verify that Python starts both Ruff and BasedPyright.
 
 See [CHEATSHEET.md](CHEATSHEET.md) for mappings and everyday editor behavior.
 

@@ -20,12 +20,17 @@ return {
         end
       end
 
+      -- The conda-forge Windows build lacks even the core parsers. Use the
+      -- plugin's matching parser and query revisions on both platforms.
       require("nvim-treesitter").install({
+        "c",
         "latex",
         "lua",
         "markdown",
         "markdown_inline",
         "python",
+        "query",
+        "vim",
         "vimdoc",
       }):wait(300000)
     end,
