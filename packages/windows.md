@@ -3,8 +3,10 @@
 `Ranit-A15`, an Asus TUF Gaming A15 running Windows 11 Home. This lists what is
 installed and the Windows tweaks worth reapplying, so the laptop can be
 rebuilt. The dotfiles themselves are set up by the
-[Windows setup](../README.md#windows-setup) steps. Pixi, Neovim, Oh My Pi, RTK,
-and psmux are in [standalone.md](standalone.md).
+[Windows setup](../README.md#windows-setup) steps. Pixi, Codex, Oh My Pi, RTK,
+and psmux are in [standalone.md](standalone.md). Neovim, `rg`, `fd`, `jq`,
+Node.js, and Tree-sitter CLI come from Pixi global (`pixi global sync`); do not
+also install them with Chocolatey, WinGet, or npm.
 Vendor drivers and utilities (Armoury Crate, MyASUS, NVIDIA, AMD) come with the
 laptop.
 
@@ -34,14 +36,13 @@ For applications Chocolatey does not provide:
 'Microsoft.PowerShell', 'Microsoft.VisualStudioCode', 'OpenAI.ChatGPT',
 'CrystalDewWorld.CrystalDiskInfo', 'Graphviz.Graphviz', 'Logitech.OptionsPlus',
 'Seafile.Seafile', 'WireGuard.WireGuard', 'PawelSalawa.SQLiteStudio',
-'Upscayl.Upscayl', 'SuperUltra.superwhisper', 'ACLAP.DownloadHelperCoApp' |
+'Upscayl.Upscayl', 'SuperUltra.superwhisper', 'ACLAP.DownloadHelperCoApp',
+'GitHub.Copilot' |
   ForEach-Object { winget install --id $_ --exact }
 wsl --install -d Debian
 ```
 
 Then set up WSL with [machines/wsl-debian](../machines/wsl-debian/README.md).
-Codex and GitHub Copilot CLI are global npm packages:
-`npm install -g @openai/codex @github/copilot`.
 
 ## Manual installs
 
@@ -98,18 +99,6 @@ uses SSH for Git operations.
 
 The [AutoHotkey scripts](../windows/autohotkey/README.md) remap the laptop
 keyboard; they do not start automatically.
-
-## Overlaps to resolve
-
-These break the one-owner-per-tool rule in [README.md](README.md):
-
-- `ripgrep` (Chocolatey) and `jq` (WinGet) duplicate Pixi's `rg` and `jq`.
-- The Neovim on `PATH` is Chocolatey's `neovim` 0.12.4 in `C:\tools\neovim`,
-  not the pinned release in standalone.md.
-- `nodejs` (Chocolatey) duplicates Pixi's `node`; it is first on `PATH`, so the
-  global npm packages above currently use it. The global npm `tree-sitter-cli`
-  duplicates Pixi's `tree-sitter`.
-- `ccls` (Chocolatey) is unused; Neovim uses Mason's `clangd`.
 
 ## Dropped from the 2023 list
 

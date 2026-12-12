@@ -5,6 +5,11 @@ channels = ["conda-forge"]
 dependencies = { gojq = "*", ripgrep = "*", fd-find = "*", lazygit = "*", pylatexenc = "*", tree-sitter-cli = "0.27.*" }
 exposed = { jq = "gojq", rg = "rg", fd = "fd", lazygit = "lazygit", latex2text = "latex2text", tree-sitter = "tree-sitter" }
 
+[envs.nvim]
+channels = ["conda-forge"]
+dependencies = { nvim = "0.12.*" }
+exposed = { nvim = "nvim" }
+
 [envs.node]
 channels = ["conda-forge"]
 dependencies = { nodejs = "26.*" }

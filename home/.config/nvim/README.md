@@ -14,10 +14,11 @@ lazy.nvim on first launch.
 - Node.js/npm, BasedPyright, and Ruff for language tooling
 - `latexmk` and a PDF viewer only when using VimTeX
 
-On Debian, the compiler and Git come from `packages/system/debian.txt`; the
-portable CLI tools, Node.js, BasedPyright, and Ruff come from the Pixi global
-manifest. Mason manages Clangd and Lua Language Server, appending its binaries
-to PATH so Pixi remains authoritative for Python tooling.
+Neovim itself, the portable CLI tools, Node.js, BasedPyright, and Ruff come
+from the Pixi global manifest on Linux and Windows. On Debian, the compiler and
+Git come from `packages/system/debian.txt`. Mason manages Clangd and Lua
+Language Server, appending its binaries to PATH so Pixi remains authoritative
+for Python tooling.
 
 The canonical `nvim-treesitter` main branch includes its parser registry; no
 separate registry plugin is needed. Run `:TSUpdate` after plugin upgrades to

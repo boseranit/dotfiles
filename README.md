@@ -35,8 +35,7 @@ grep -Ev '^\s*(#|$)' packages/system/debian.txt | xargs sudo apt-get install -y
 grep -Ev '^\s*(#|$)' machines/wsl-debian/packages/debian.txt | xargs sudo apt-get install -y
 ```
 
-Install the [standalone tools](packages/standalone.md), including Pixi and
-Neovim, then:
+Install the [standalone tools](packages/standalone.md), including Pixi, then:
 
 ```sh
 ./bootstrap.sh --machine wsl-debian  # later runs reuse the profile
@@ -58,10 +57,11 @@ See [machines/wsl-debian](machines/wsl-debian/README.md) and the
 
 ## Windows setup
 
-Install Git, Pixi, and the pinned Neovim from
-[packages/standalone.md](packages/standalone.md). Tree-sitter parser builds need
-LLVM Clang and Strawberry Perl in their default locations; Mason needs 7-Zip.
-Clone on the same drive as `$HOME`, then in PowerShell:
+Install Git ([packages/windows.md](packages/windows.md)) and Pixi
+([packages/standalone.md](packages/standalone.md)); `pixi global sync` below
+installs Neovim. Tree-sitter parser builds need LLVM Clang and Strawberry Perl
+in their default locations; Mason needs 7-Zip. Clone on the same drive as
+`$HOME`, then in PowerShell:
 
 ```powershell
 git clone https://github.com/boseranit/dotfiles.git "$HOME\dotfiles"
