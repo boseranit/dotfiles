@@ -12,3 +12,4 @@
 *.txt text eol=lf
 *.vil text eol=lf
 *.ps1 text eol=crlf
+*.ahk -text
