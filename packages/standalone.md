@@ -3,7 +3,9 @@
 | Tool | Source | Install |
 | --- | --- | --- |
 | Pixi | Prefix.dev | `curl -fsSL https://pixi.sh/install.sh \| sh` |
+| Pixi (Windows) | [Prefix.dev](https://pixi.prefix.dev/latest/installation/) | `irm https://pixi.sh/install.ps1 \| iex` |
 | Codex | OpenAI | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` |
+| Codex (Windows) | OpenAI | `irm https://chatgpt.com/codex/install.ps1 \| iex` |
 | Oh My Pi | [omp.sh](https://omp.sh) | `curl -fsSL https://omp.sh/install \| sh` |
 | Oh My Pi (Windows) | [omp.sh](https://omp.sh) | `irm https://omp.sh/install.ps1 \| iex` |
 | RTK | [Upstream installer](https://github.com/rtk-ai/rtk) | `curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh \| sh` |
@@ -11,22 +13,17 @@
 | psmux (Windows) | WinGet | `winget install --id marlocarlo.psmux --exact` |
 | Tmux Plugin Manager | GitHub | `git clone https://github.com/tmux-plugins/tpm ~/.local/share/tmux/plugins/tpm` |
 
-After installing TPM, reload tmux and press `prefix + I`. Move plugins from an
-older `~/.config/tmux/plugins/` to `~/.local/share/tmux/plugins/` unless the
-destination already exists.
+After installing TPM, reload tmux and press `prefix + I` to install plugins
+in `~/.local/share/tmux/plugins/`.
 
-Portable tools are declared in `home/.pixi/manifests/pixi-global.toml`. Node.js
-tracks the newest LTS major; Tree-sitter CLI tracks 0.27, whose parser ABI
-Neovim 0.12 supports.
+The [Pixi manifest](../home/.pixi/manifests/pixi-global.toml) owns Neovim and
+the portable CLI tools on both platforms. Keep Neovim on 0.12 from the
+[0.12.7 security fixes](https://github.com/neovim/neovim/commit/96097f57c767ade032da024a1be55686e8c4badd)
+onwards, [Node](https://github.com/nodejs/Release#release-schedule) on 26,
+Tree-sitter CLI on 0.27 and [Ruff](https://docs.astral.sh/ruff/versioning/)
+on 0.17. Review series changes separately from routine updates.
 
-RTK v1 renamed `proxy` to `bypass`, removed `--ultra-compact`, and relicensed
-the default binary; the `rtk-oss` edition remains Apache-licensed.
-
-## Neovim 0.12.6
-
-- Source: [GitHub release](https://github.com/neovim/neovim/releases/tag/v0.12.6)
-- Linux: `nvim-linux-x86_64.tar.gz`, SHA-256 `474430d53e6264f6d6dd18db42d6dc9df3a1b56ca9e88a325bbf860e1a811d87`, `~/.local/opt/nvim-0.12.6`
-- Windows: `nvim-win64.zip`, SHA-256 `4e12b7103b601ffc8f25954b4da100f339faa73dccb69a5b135e897fa3d893ed`, `C:\tools\neovim-0.12.6`
+RTK v1 provides `rtk bypass`. The `rtk-oss` edition is Apache-licensed.
 
 ## Oh My Pi scout-exec agent
 

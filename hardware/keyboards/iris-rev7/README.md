@@ -17,9 +17,26 @@ EEPROM layout, flash both halves, and restore the current Vial configuration.
 - Reproducibility patch: `iris-rev7-vial-five-layer.patch`
 - Firmware SHA-256:
   `f88acc05b57579771a4d0da0f9c60f3c18024895a50aeb77a23c7361c5648899`
+- Current live layout: `colemak-five-layers.vil` (saved from the keyboard on
+  2026-08-01). Holding the right-thumb Enter (`LT4(KC_ENTER)`) selects layer 4,
+  whose macros M0–M5 send tmux's `Ctrl+B` prefix followed by `x`, `s`, `z`,
+  `c`, `n`, and `p`.
+- Earlier layouts: see [Layout history](#layout-history).
 
 The successful build used 27,948 of 28,672 available firmware bytes, leaving
 724 bytes free. QMK therefore reported a size warning, but not an overflow.
+
+## Layout history
+
+Only the live layout is kept. These were the main changes between saved
+layouts, all on a Colemak Mod-DH base:
+
+| Saved | Layers | Main changes |
+| --- | --- | --- |
+| 2023-02 | 4 | First Vial layout. Holding the left thumb selected navigation and editing (layer 1); a one-shot right thumb selected function keys, symbols, RGB and media (layer 2). Layer 3 was empty. Ctrl and Alt mod-taps sat on Z, X, `.` and `/`. Macros: Win+Shift+S and Alt+Space. |
+| 2024-12 | 4 | Holding Space also selected layer 1. Layer keys moved to the left outer column (one-shot layers 2 and 3, toggle layer 3), Tab and Esc moved to the thumbs, and Enter moved to the right thumb. Layer 1 gained F1–F12, layer 2 became digits and symbols, and layer 3 became home-row digits with symbols, RGB, backlight and reset. |
+| 2026-07 | 4, then 5 | Ctrl mod-taps moved from Z and `/` to C and `,`. Layer 1's left-hand modifiers became GUI, Alt, Ctrl, Shift, and PgUp/PgDn joined the arrows. The five-layer firmware added a transparent layer 4 (commit `c203a17`). |
+| 2026-08 | 5 | The left thumb became one-shot layer 1. Holding the right-thumb Esc selects layer 2, and holding Enter selects layer 4. Layer 1's top row gained Win+Shift+S, Ctrl+Shift+Tab and Ctrl+Tab. Layer 4's macros send tmux's `Ctrl+B` prefix and then `x`, `s`, `z` or `c` on those letters, or `p` and `n` on F and P. |
 
 ## 1. Install the Windows tools
 
@@ -35,11 +52,9 @@ used for the graphical erase and flash procedure.
 ## 2. Back up the live keyboard state
 
 Before changing the firmware, connect the working keyboard and use Vial's
-**File > Save current layout** command. The live layout used here was saved as:
-
-```text
-C:\Users\boser\Documents\colemak.vil
-```
+**File > Save current layout** command. The live layout used here was saved as
+`C:\Users\boser\Documents\colemak.vil`; its four layers are layers 0–3 of the
+migration copy in commit `c203a17`.
 
 Also preserve any existing firmware artifact before rebuilding it. From
 PowerShell:
@@ -110,11 +125,8 @@ git diff -- keyboards/keebio/iris/keymaps/vial/config.h \
 
 The original `colemak.vil` contains exactly four layers, so it should not be
 loaded directly after the firmware begins advertising five. A compatible copy
-was created at:
-
-```text
-C:\Users\boser\dotfiles\hardware\keyboards\iris-rev7\colemak-five-layers.vil
-```
+was created as `colemak-five-layers.vil`; that migration copy is in Git
+history (commit `c203a17`), and the file now holds the current live layout.
 
 A `.vil` file is JSON. The compatible copy was made by:
 
@@ -298,7 +310,9 @@ C:\Users\boser\dotfiles\hardware\keyboards\iris-rev7\colemak-five-layers.vil
 ```
 
 The migrated file successfully restored the recent four-layer layout and its
-macros while retaining the new transparent fifth layer.
+macros while retaining the new transparent fifth layer. The file now holds the
+current five-layer layout, so loading it restores the keyboard as it is used
+today.
 
 Finally:
 

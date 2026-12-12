@@ -120,4 +120,4 @@ link_path "$repo/home/.config/nvim" "${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
 
 printf '\nConfiguration deployed for machine profile %s. Package installation remains explicit:\n' "$machine"
 printf '  pixi global sync\n'
-printf '  nvim --headless '\''+Lazy! sync'\'' +qa\n'
+printf '  nvim --headless '\''+Lazy! restore'\'' +qa\n'
