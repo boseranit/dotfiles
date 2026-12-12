@@ -3,6 +3,15 @@
 [[ -r "$HOME/.config/dotfiles/machine/shell.sh" ]] &&
   source "$HOME/.config/dotfiles/machine/shell.sh"
 
+# SSH commands and non-interactive login shells need the same Pixi tools.
+if [[ $- == *i* && -d "$HOME/.local/bin" && :$PATH: != *":$HOME/.local/bin:"* ]]; then
+  PATH="$HOME/.local/bin:$PATH"
+fi
+if [[ -d "$HOME/.pixi/bin" && :$PATH: != *":$HOME/.pixi/bin:"* ]]; then
+  PATH="$HOME/.pixi/bin:$PATH"
+fi
+export PATH
+
 case $- in
   *i*) ;;
   *) return ;;
@@ -12,10 +21,6 @@ HISTCONTROL=ignoreboth
 HISTSIZE=5000
 HISTFILESIZE=10000
 shopt -s checkwinsize histappend
-
-[[ -d "$HOME/.local/bin" ]] && PATH="$HOME/.local/bin:$PATH"
-[[ -d "$HOME/.pixi/bin" ]] && PATH="$HOME/.pixi/bin:$PATH"
-export PATH
 
 [[ -r "$HOME/.config/shell/aliases.sh" ]] &&
   source "$HOME/.config/shell/aliases.sh"
